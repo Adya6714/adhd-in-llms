@@ -52,7 +52,8 @@ Human reference: published/open normative data for each paradigm (e.g., public C
 
 ## 4. Sampling
 - **Models (≥12):** open-weight families at several scales (e.g., Llama, Qwen, Mistral, Gemma; ≥3 sizes each) for mechanistic work + several closed frontier models for behaviour; base vs. instruct vs. reasoning variants of the same family (tests the RLHF explanation).
-- **Trials:** ≥ 500 per paradigm per condition per model, ≥ 5 seeds/temperatures, fixed difficulty-matched item banks with held-out private variants (contamination control). Power analysis by simulation before launch (target 0.9 power for d = 0.3 on factor scores).
+- **Units:** simulation (sim/validate.py) shows 12 models gives only ~25% chance of recovering a true 2-factor structure; need ≳50 units (model×size×variant) for ~90%. Treat non-independence honestly.
+- **Trials:** ≥ 500 per paradigm (sim: ~200 needed for ~12% error on the slow-tail parameter τ) per condition per model, ≥ 5 seeds/temperatures, fixed difficulty-matched item banks with held-out private variants (contamination control). Power analysis by simulation before launch (target 0.9 power for d = 0.3 on factor scores).
 - **Exclusions:** models failing a *competence screen* (can't do the task with no distraction/load ≥ 90%) are excluded from that paradigm.
 
 ## 5. Controls

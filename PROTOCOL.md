@@ -12,7 +12,10 @@ Three requirements make this a real test rather than an analogy:
 2. **Dissociation** – the pattern is not explained by overall capability, context length, or prompt sensitivity.
 3. **Treatment response** – interventions that help humans with ADHD have analogous, predicted effects (including the clinically distinctive *state-dependence* and *variability* signatures).
 
-## 1. Prior work (preliminary, ONE-pass web search — not a novelty audit)
+## 1. Prior work — see `lit/NOVELTY_MATRIX.md` and `lit/SEARCH_LOG.md`
+**Update after partial audit:** a human-referenced LLM cognitive battery (Go/NoGo, Stroop; CogBattery/CogArena arXiv 2607.24999) and executive-function studies (Dentella et al. 2504.02789) already exist, so the battery itself is NOT the contribution. The unclaimed pieces appear to be stop-signal/SSRT, vigilance decrement, ex-Gaussian/lapse variability, load×stimulation state-dependence, ADHD-specific treatment response, and lapse-predicting internal signatures. Audit is snippet-level and incomplete (OpenAlex/arXiv unreachable).
+
+### (original preliminary notes)
 - LLMs *simulating* ADHD personas / questionnaires: Chiappone et al. 2026 (arXiv 2601.15319); "Stable Personas" (arXiv 2601.22812). Measures role-play, not intrinsic control.
 - Distraction by irrelevant context: Shi et al. 2023 (GSM-IC, arXiv 2302.00093); GSM-DC (arXiv 2505.18761).
 - General cognitive-psych phenotyping: CogBench (arXiv 2402.18225).

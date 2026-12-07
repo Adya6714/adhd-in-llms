@@ -5,6 +5,10 @@ from ccb.checkpoint import read_jsonl
 df = pd.DataFrame(read_jsonl(sys.argv[1] + "/trials.jsonl"))
 df["fail"] = ~df["correct"]
 print("model:", df.model.iloc[0], "| trials:", len(df))
+pm = df["parse_mode"].fillna("none").value_counts(normalize=True).round(3).to_dict() if "parse_mode" in df else {}
+print("how answers were read:", pm, "| mean tokens:", round(df.n_tokens.mean(), 1))
+base = df[df.wrapper == "neutral"].correct.mean()
+print(f"COMPETENCE CHECK (neutral accuracy {base:.1%}):", "OK" if 0.6 <= base <= 0.97 else "!! outside 60-97%: lapse/framing numbers below are NOT interpretable (too hard or too easy)")
 print("\n== T4 framing: accuracy by wrapper (95% Wilson CI) ==")
 for w, g in df.groupby("wrapper"):
     lo, hi = stats.binomtest(int(g.correct.sum()), len(g)).proportion_ci(0.95, method="wilson")

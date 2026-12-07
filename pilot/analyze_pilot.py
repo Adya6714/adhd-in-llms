@@ -1,7 +1,8 @@
 """Analysis for T1/T4 on pilot output. Usage: python -m pilot.analyze_pilot results/raw/mock"""
 import sys, json, numpy as np, pandas as pd
 from scipy import stats
-df = pd.read_json(sys.argv[1] + "/trials.jsonl", lines=True)
+from ccb.checkpoint import read_jsonl
+df = pd.DataFrame(read_jsonl(sys.argv[1] + "/trials.jsonl"))
 df["fail"] = ~df["correct"]
 print("model:", df.model.iloc[0], "| trials:", len(df))
 print("\n== T4 framing: accuracy by wrapper (95% Wilson CI) ==")

@@ -13,7 +13,7 @@
 - It does not make anything faster or pay for anything by itself; it only unlocks gated downloads and avoids download rate limits.
 
 ## Free tier (pilot)
-- Kaggle (free GPU quota per week) or Colab (free GPU, shorter sessions). Quotas and GPU types change, so check the current limits. Small models (0.5–7B, 4-bit for the biggest) fit. The notebook is resumable if a session ends.
+- **Use Colab with Google Drive** for crash-safety (the notebook saves every answer to Drive; Kaggle only keeps files after "Save Version"). Kaggle or Colab (free GPU, shorter sessions). Quotas and GPU types change, so check the current limits. Small models (0.5–7B, 4-bit for the biggest) fit. The notebook is resumable if a session ends.
 
 ## Credits for the main run (later): what kinds exist
 | Credit type | Buys | Needed for | Priority |

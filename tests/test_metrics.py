@@ -27,3 +27,10 @@ def test_vigilance_decrement_detected():
 
 def test_lapse_rate_zero_for_gaussian():
     rng = np.random.default_rng(0); assert lapse_rate(rng.normal(0,1,5000)) < 0.01
+
+def test_checkpoint_survives_torn_line(tmp_path):
+    from ccb.checkpoint import Writer, read_jsonl
+    p = str(tmp_path / "t.jsonl"); w = Writer(p); w.write({"a": 1}); w.write({"a": 2}); w.close()
+    open(p, "a").write('{"a": 3')                    # simulate connection lost mid-write
+    w = Writer(p); w.write({"a": 4}); w.close()
+    assert [r["a"] for r in read_jsonl(p)] == [1, 2, 4]
